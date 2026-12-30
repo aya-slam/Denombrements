@@ -29,7 +29,11 @@ namespace Denombrements
                 nombre = int.Parse(Console.ReadLine());
 
                 if (nombre == 0) { Environment.Exit(0); }
-
+                if (nombre < 0 || nombre > 3)
+                {
+                    Console.WriteLine("Choix incorrect");
+                    continue;
+                }
                 if (nombre == 1)
                 {
                     // le nombre d'éléments à gérer
