@@ -8,62 +8,89 @@ namespace Denombrements
 {
     class Program
     {
+        // multiplie tous les nombres de depart à arrivee
+        static long Multiplier(int depart, int arrivee)
+        {
+            long r = 1;
+            for (int k = depart; k <= arrivee; k++)
+                r *= k;
+            return r;
+        }
         static void Main(string[] args)
         {
-            int c = 1;
-            while (c != 0)
+            int nombre = 1;
+            while (nombre != 0)
             {
                 Console.WriteLine("Permutation ...................... 1");
                 Console.WriteLine("Arrangement ...................... 2");
                 Console.WriteLine("Combinaison ...................... 3");
                 Console.WriteLine("Quitter .......................... 0");
                 Console.Write("Choix :                            ");
-                c = int.Parse(Console.ReadLine());
+                nombre = int.Parse(Console.ReadLine());
 
-                if (c == 0) { Environment.Exit(0); }
-
-                if (c == 1)
+                if (nombre == 0) { Environment.Exit(0); }
+                if (nombre < 0 || nombre > 3)
                 {
-                    Console.Write("nombre total d'éléments à gérer = "); // le nombre d'éléments à gérer
-                    int n = int.Parse(Console.ReadLine()); // saisir le nombre
-                                                           // calcul de r
-                    long r = 1;
-                    for (int k = 1; k <= n; k++)
-                        r *= k;
+                    Console.WriteLine("Choix incorrect");
+                    continue;
+                }
+                if (nombre == 1)
+                {
+                    // le nombre d'éléments à gérer
+                    Console.Write("nombre total d'éléments à gérer = ");
+                    int n = int.Parse(Console.ReadLine());
+
+                    // calcul de r
+                    long r = Multiplier(1, n);
                     Console.WriteLine(n + "! = " + r);
+                    
+
                 }
                 else
                 {
-                    if (c == 2)
+                    if (nombre == 2)
+
                     {
-                        Console.Write("nombre total d'éléments à gérer = "); // le nombre d'éléments à gérer
-                        int t = int.Parse(Console.ReadLine()); // saisir le nombre
-                        Console.Write("nombre d'éléments dans le sous ensemble = "); // le sous ensemble
-                        int n = int.Parse(Console.ReadLine()); // saisir le nombre
+                        // le nombre d'éléments à gérer
+                        Console.Write("nombre total d'éléments à gérer = ");
+                        
+                        // saisir le nombre
+                        int t = int.Parse(Console.ReadLine());
+
+                        // le sous ensemble
+                        Console.Write("nombre d'éléments dans le sous ensemble = ");
+
+                        // saisir le nombre
+                        int n = int.Parse(Console.ReadLine());
+
                         // calcul de r
-                        long r = 1;
-                        for (int k = (t - n + 1); k <= t; k++)
-                            r *= k;
-                        //Console.WriteLine("résultat = " + (r1 / r2));
-                        Console.WriteLine("A(" + t + "/" + n + ") = " + r);
+                        long r = Multiplier(t - n + 1, t);
+                        Console.WriteLine("résultat = " + (r));
+
                     }
                     else
                     {
-                        Console.Write("nombre total d'éléments à gérer = "); // le nombre d'éléments à gérer
-                        int t = int.Parse(Console.ReadLine()); // saisir le nombre
-                        Console.Write("nombre d'éléments dans le sous ensemble = "); // le sous ensemble
-                        int n = int.Parse(Console.ReadLine()); // saisir le nombre
+                        // le nombre d'éléments à gérer
+                        Console.Write("nombre total d'éléments à gérer = ");
+                       
+                        // saisir le nombre
+                        int t = int.Parse(Console.ReadLine());
+                        
+                        // le sous ensemble
+                        Console.Write("nombre d'éléments dans le sous ensemble = ");
+                        
+                        // saisir le nombre
+                        int n = int.Parse(Console.ReadLine());
+
                         // calcul de r1
-                        long r1 = 1;
-                        for (int k = (t - n + 1); k <= t; k++)
-                            r1 *= k;
+                        long r1 = Multiplier(t - n + 1, t); 
+
                         // calcul de r2
-                        long r2 = 1;
-                        for (int k = 1; k <= n; k++)
-                            r2 *= k;
+                        long r2 = Multiplier(1, n);
+
                         // calcul de r3
-                        //Console.WriteLine("résultat = " + (r1 / r2));
-                        Console.WriteLine("C(" + t + "/" + n + ") = " + (r1 / r2));
+                        Console.WriteLine("résultat = " + (r1 / r2));
+                        
                     }
                 }
             }
