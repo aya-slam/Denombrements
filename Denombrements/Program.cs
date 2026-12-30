@@ -8,6 +8,14 @@ namespace Denombrements
 {
     class Program
     {
+        // multiplie tous les nombres de depart à arrivee
+        static long Multiplier(int depart, int arrivee)
+        {
+            long r = 1;
+            for (int k = depart; k <= arrivee; k++)
+                r *= k;
+            return r;
+        }
         static void Main(string[] args)
         {
             int nombre = 1;
@@ -26,12 +34,10 @@ namespace Denombrements
                 {
                     // le nombre d'éléments à gérer
                     Console.Write("nombre total d'éléments à gérer = ");
-                    int n = int.Parse(Console.ReadLine()); 
+                    int n = int.Parse(Console.ReadLine());
 
-                   // calcul de r
-                    long r = 1;
-                    for (int k = 1; k <= n; k++)
-                        r *= k;
+                    // calcul de r
+                    long r = Multiplier(1, n);
                     Console.WriteLine(n + "! = " + r);
                     
 
@@ -51,12 +57,10 @@ namespace Denombrements
                         Console.Write("nombre d'éléments dans le sous ensemble = ");
 
                         // saisir le nombre
-                        int n = int.Parse(Console.ReadLine()); 
+                        int n = int.Parse(Console.ReadLine());
 
                         // calcul de r
-                        long r = 1;
-                        for (int k = (t - n + 1); k <= t; k++)
-                            r *= k;
+                        long r = Multiplier(t - n + 1, t);
                         Console.WriteLine("résultat = " + (r));
 
                     }
@@ -72,18 +76,14 @@ namespace Denombrements
                         Console.Write("nombre d'éléments dans le sous ensemble = ");
                         
                         // saisir le nombre
-                        int n = int.Parse(Console.ReadLine()); 
-                        
+                        int n = int.Parse(Console.ReadLine());
+
                         // calcul de r1
-                        long r1 = 1;
-                        for (int k = (t - n + 1); k <= t; k++)
-                            r1 *= k;
-                       
+                        long r1 = Multiplier(t - n + 1, t); 
+
                         // calcul de r2
-                        long r2 = 1;
-                        for (int k = 1; k <= n; k++)
-                            r2 *= k;
-                       
+                        long r2 = Multiplier(1, n);
+
                         // calcul de r3
                         Console.WriteLine("résultat = " + (r1 / r2));
                         
